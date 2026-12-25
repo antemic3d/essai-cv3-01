@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exemple d’intégration dans une application</title>
+<style>
+  body { margin: 0; font: 16px/1.5 "Helvetica Neue", Arial, sans-serif; background: #eef1ec; color: #14201a; display: grid; min-height: 100vh; place-items: center; padding: 24px; box-sizing: border-box; }
+  .carte { width: min(390px, 100%); background: #fff; border-radius: 20px; padding: 20px; box-shadow: 0 12px 40px -16px rgba(20, 40, 25, .35); }
+  h1 { font-size: 20px; margin: 0; } p { margin: 4px 0 0; color: #51605a; font-size: 14.5px; }
+  iframe { width: 100%; aspect-ratio: 4 / 3; border: 0; display: block; margin: 14px 0; border-radius: 14px; background: linear-gradient(#e9f0f2, #dfe7db); }
+  select, button { font: inherit; width: 100%; min-height: 46px; border-radius: 12px; box-sizing: border-box; }
+  select { border: 1px solid #c6cec8; padding: 0 12px; background: #fff; color: #14201a; margin-bottom: 10px; }
+  button { border: 0; background: #156d42; color: #fff; font-weight: 600; cursor: pointer; }
+</style></head><body>
+<main class="carte">
+  <h1>Parcelle des Coteaux</h1><p id="etat">Toile repliée</p>
+  <iframe id="mini" title="Canopée en 3D" src="visionneuse/?projet=../projets/canopee-v3/canopee-v3.json&miniature=1&etat=ferme&largeur=95&longueur=5"></iframe>
+  <select id="module" aria-label="Module installé">
+    <option value="telescopique,95,4">Télescopique 0,95 × 4 m</option><option value="telescopique,95,5" selected>Télescopique 0,95 × 5 m</option><option value="telescopique,95,6">Télescopique 0,95 × 6 m</option>
+    <option value="telescopique,140,4">Télescopique 1,40 × 4 m</option><option value="telescopique,140,5">Télescopique 1,40 × 5 m</option><option value="telescopique,140,6">Télescopique 1,40 × 6 m</option>
+  </select>
+  <button id="action">Déployer</button>
+</main>
+<script>
+  // Tout le pilotage tient en deux messages envoyés à l'iframe.
+  const mini = document.getElementById('mini'), action = document.getElementById('action'); let ouvert = false;
+  action.onclick = () => mini.contentWindow.postMessage({ type: 'deployer', valeur: !ouvert }, '*');
+  document.getElementById('module').onchange = (e) => { const [version, largeur, longueur] = e.target.value.split(','); mini.contentWindow.postMessage({ type: 'configurer', version, largeur, longueur }, '*'); };
+  window.addEventListener('message', (e) => {
+    if (e.source !== mini.contentWindow || e.data?.source !== 'visionneuse' || e.data.deploye === undefined) return;
+    ouvert = e.data.deploye; action.textContent = ouvert ? 'Replier' : 'Déployer';
+    document.getElementById('etat').textContent = ouvert ? 'Toile déployée' : 'Toile repliée';
+  });
+</script></body></html>

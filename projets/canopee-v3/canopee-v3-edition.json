@@ -1,0 +1,872 @@
+{
+  "$schema": "../../docs/config.schema.json",
+  "schema": "visionneuse-3d/1",
+  "modele": "gamme.glb",
+  "theme": "theme.css",
+  "marque": {
+    "nomEntreprise": "Bienesis",
+    "logo": "logo.png",
+    "nom": "Canopée",
+    "sousTitre": "Protection multi-aléas des vignes",
+    "titrePage": "Bienesis · Canopée — Configurateur 3D"
+  },
+  "reglagesAutorises": true,
+  "animation": {
+    "clip": "Scene",
+    "sens": "fermeture",
+    "etatInitial": "ouvert",
+    "vitesse": 1,
+    "libelles": {
+      "ferme": "Replié",
+      "ouvert": "Déployé"
+    }
+  },
+  "niveaux": {
+    "rognage": {
+      "hauteur": 1.3,
+      "libelle": "Hauteur rognage",
+      "couleur": "#c8dab3",
+      "couleurTrait": "#7fa95a",
+      "opacite": 0.32
+    },
+    "palissage": {
+      "hauteur": 1.15,
+      "libelle": "Hauteur palissage",
+      "couleur": "#6f6f6f",
+      "couleurTrait": "#4d4d4d",
+      "opacite": 0.3,
+      "libelleEnDessous": true
+    },
+    "etendue": {
+      "xMin": -3.25,
+      "xMax": 3.25,
+      "zMin": -0.55,
+      "zMax": 0.55
+    }
+  },
+  "roles": {
+    "fils": [
+      "cables"
+    ],
+    "accroches": [
+      "tt:COMPOUND822_001.004",
+      "tt:COMPOUND822_001.005",
+      "tt:COMPOUND822_001.006",
+      "tt:COMPOUND822_001.007",
+      "tt:COMPOUND822_001.008",
+      "tt:COMPOUND822_001.009"
+    ],
+    "enjambement": [
+      "tt:COMPOUND825_001.001",
+      "tt:COMPOUND825_001.001 140"
+    ],
+    "ancrage": [
+      "tt:COMPOUND835_001.001",
+      "tt:COMPOUND820_001.001"
+    ],
+    "panneau": [
+      "tt:Solar_panel_retopo.001"
+    ],
+    "toile": [
+      "Cloths.001",
+      "Cloths.002"
+    ],
+    "structure": [
+      "tt:COMPOUND773_001.001",
+      "tt:COMPOUND755_001.001"
+    ],
+    "vigneFeuilles": [
+      "Vineyard_mesh05.001",
+      "Vineyard_mesh05.001 n56",
+      "Vineyard_mesh05.001 n6"
+    ],
+    "vigneBois": [
+      "Vineyard_branches",
+      "Vineyard_branches n56",
+      "Vineyard_branches n6"
+    ],
+    "sol": [
+      "sol"
+    ]
+  },
+  "masques": [],
+  "materiaux": {
+    "Vineyard_leaf02": {
+      "decoupe": true
+    },
+    "Vineyard_leaf03": {
+      "decoupe": true
+    },
+    "Toile verte": {
+      "opaque": true
+    },
+    "fils metal": {
+      "couleur": "#b9bcbf",
+      "metal": 0.9,
+      "rugosite": 0.35
+    }
+  },
+  "vigne": {
+    "opaciteTransparente": 0.28,
+    "teinteTransparente": "#e3ecd9"
+  },
+  "surbrillance": {
+    "fils": "#e04848",
+    "accroches": "#e04848",
+    "enjambement": "#ec8a8a",
+    "ancrage": "#2fae66",
+    "panneau": "#2fae66",
+    "toile": "#3fbf74",
+    "structure": "#2fae66"
+  },
+  "points": [
+    {
+      "id": "rognage",
+      "numero": 1,
+      "titre": "Compatibilité avec les engins agricoles",
+      "sousTitre": "Rognage inclus et intégration paysagère",
+      "texte": "Le boîtier reste sous la hauteur de rognage, c'est-à-dire la hauteur de la haie : il est camouflé par le feuillage et le passage des engins n'est pas gêné.",
+      "ancre": {
+        "point": [
+          0.85,
+          1.314,
+          0.35
+        ]
+      },
+      "effets": [
+        "vigneOpaque",
+        "niveau:rognage"
+      ],
+      "vue": "face",
+      "etat": "tous",
+      "court": "Rognage",
+      "versions": [
+        "telescopique"
+      ]
+    },
+    {
+      "id": "palissage",
+      "numero": 2,
+      "titre": "Hauteur de palissage",
+      "texte": "Le boîtier fermé ({boitier} cm) reste toujours sous la hauteur de palissage ({palissage} cm), ou à son niveau.",
+      "ancre": {
+        "point": [
+          -1.6,
+          1.15,
+          0.35
+        ]
+      },
+      "effets": [
+        "niveau:palissage"
+      ],
+      "vue": "face",
+      "etat": "tous",
+      "court": "Palissage",
+      "versions": [
+        "telescopique"
+      ]
+    },
+    {
+      "id": "fils",
+      "numero": 3,
+      "titre": "Fils de soutien et de relevage",
+      "texte": "Le fil de soutien passe par l'enjambement prévu au socle du module. Les fils de relevage s'accrochent à la barre à crochets métallique, réglable à différentes hauteurs.",
+      "ancre": {
+        "point": [
+          0.05,
+          0.55,
+          -0.16
+        ]
+      },
+      "effets": [
+        "surbrillance:fils",
+        "surbrillance:accroches",
+        "surbrillance:enjambement"
+      ],
+      "vue": "boitier",
+      "etat": "tous",
+      "court": "Fils",
+      "versions": [
+        "telescopique"
+      ]
+    },
+    {
+      "id": "ancrage",
+      "numero": 4,
+      "titre": "Ancrage réversible",
+      "texte": "Un ancrage réversible, compatible avec tous les types de sols.",
+      "ancre": {
+        "point": [
+          0.12,
+          0.02,
+          0.12
+        ]
+      },
+      "effets": [
+        "solCoupe"
+      ],
+      "vue": "ancrage",
+      "etat": "tous",
+      "court": "Ancrage"
+    },
+    {
+      "id": "energie",
+      "numero": 5,
+      "titre": "100 % autonome en énergie",
+      "texte": "Un dispositif entièrement autonome grâce à son panneau solaire et à sa batterie lithium-ion.",
+      "ancre": {
+        "noeud": "tt:Solar_panel_retopo.001",
+        "decalage": [
+          0,
+          0.06,
+          0
+        ]
+      },
+      "effets": [],
+      "vue": "panneau",
+      "etat": "tous",
+      "court": "Énergie"
+    },
+    {
+      "id": "toile",
+      "numero": 6,
+      "titre": "Toile haute performance",
+      "texte": "Une toile haute performance, issue de trois saisons de recherche et développement.",
+      "ancre": {
+        "point": [
+          1.6,
+          1.62,
+          0.2
+        ]
+      },
+      "effets": [],
+      "vue": "generale",
+      "etat": "ouvert",
+      "court": "Toile"
+    },
+    {
+      "id": "structure",
+      "numero": 7,
+      "titre": "Structure en acier",
+      "texte": "Une structure en acier qui résiste à des vents supérieurs à 80 km/h.",
+      "ancre": {
+        "point": [
+          -1.2,
+          1.42,
+          0
+        ]
+      },
+      "effets": [],
+      "vue": "dessous",
+      "etat": "ouvert",
+      "court": "Structure"
+    }
+  ],
+  "cotes": {
+    "ferme": [],
+    "ouvert": []
+  },
+  "vues": {
+    "generale": {
+      "libelle": "Vue générale",
+      "position": [
+        4.2,
+        2.3,
+        5.4
+      ],
+      "cible": [
+        0,
+        0.7,
+        0
+      ]
+    },
+    "face": {
+      "libelle": "Face",
+      "position": [
+        0,
+        1,
+        6.6
+      ],
+      "cible": [
+        0,
+        0.75,
+        0
+      ]
+    },
+    "boitier": {
+      "libelle": "Module",
+      "position": [
+        0.9,
+        1,
+        1.35
+      ],
+      "cible": [
+        0,
+        0.62,
+        0
+      ]
+    },
+    "ancrage": {
+      "libelle": "Ancrage",
+      "position": [
+        0.9,
+        0.15,
+        1.6
+      ],
+      "cible": [
+        0,
+        -0.3,
+        0
+      ]
+    },
+    "panneau": {
+      "libelle": "Panneau",
+      "cibleNoeud": "tt:Solar_panel_retopo.001",
+      "decalage": [
+        0.6,
+        0.45,
+        0.85
+      ]
+    },
+    "dessous": {
+      "libelle": "Structure",
+      "position": [
+        -2.2,
+        0.9,
+        2.2
+      ],
+      "cible": [
+        -0.8,
+        1.45,
+        0
+      ]
+    }
+  },
+  "barreVues": [
+    "generale",
+    "face",
+    "boitier",
+    "ancrage"
+  ],
+  "vueInitiale": "generale",
+  "rendu": {
+    "toneMapping": "ACESFilmic",
+    "exposition": 0.56,
+    "saturation": 1.51,
+    "contraste": 0.75,
+    "luminosite": 1.21,
+    "nettete": 0.45,
+    "grain": 0,
+    "vigne": {
+      "opacite": 1
+    },
+    "points": {
+      "fond": "#ffffff",
+      "texte": "#000000",
+      "bordure": null,
+      "police": "Geist",
+      "taille": 13
+    },
+    "mesures": {
+      "epaisseur": 0.007,
+      "ecartementX": 0,
+      "ecartementY": -0.025,
+      "ecartementZ": 0,
+      "opaciteVigne": 0.04,
+      "couleur": "#0d0d0d",
+      "etiquetteFond": "#a45656",
+      "etiquetteTexte": "#ffffff",
+      "etiquetteBordure": "#a45656",
+      "etiquettePolice": "Geist",
+      "longueurX": 0,
+      "longueurY": 0,
+      "longueurZ": -0.36,
+      "largeurX": 0.04,
+      "largeurY": 0,
+      "largeurZ": 0,
+      "hauteurX": 0.02,
+      "hauteurY": 0,
+      "hauteurZ": 0.06,
+      "longueurEtiquetteX": 0,
+      "longueurEtiquetteY": 0.13,
+      "longueurEtiquetteZ": 0,
+      "largeurEtiquetteX": 0.06,
+      "largeurEtiquetteY": 0.095,
+      "largeurEtiquetteZ": 0,
+      "hauteurEtiquetteX": 0.26,
+      "hauteurEtiquetteY": 0,
+      "hauteurEtiquetteZ": 0,
+      "etiquetteTaille": 12.5
+    },
+    "mesuresDeploye": {
+      "ecartementX": 0,
+      "ecartementY": 0,
+      "longueurX": 0,
+      "longueurZ": 0.37,
+      "longueurEtiquetteX": 0,
+      "largeurX": 0.075
+    },
+    "sol": {
+      "echelle": 1.5,
+      "relief": 2.5
+    },
+    "tissu": {
+      "echelle": 36,
+      "relief": 0.35
+    },
+    "niveaux": {
+      "rognage": {
+        "coteCouleur": "#325912",
+        "libelleTexte": "#325912",
+        "libelleFond": "#ffffff",
+        "libelleBordure": "#325912",
+        "coteEtiquetteFond": "#325912",
+        "coteEtiquetteBordure": "#325912",
+        "coteEtiquetteTexte": "#ffffff",
+        "libelleX": 0,
+        "ligneX": -0.135,
+        "epaisseurTrait": 0.018,
+        "coteX": 0.06,
+        "coteEpaisseur": 0.008
+      },
+      "palissage": {
+        "libelleFond": "#ffffff",
+        "libelleTexte": "#584b8b",
+        "libelleBordure": "#ffffff00",
+        "coteCouleur": "#584b8b",
+        "coteEtiquetteFond": "#584b8b",
+        "coteEtiquetteTexte": "#ffffff",
+        "coteEtiquetteBordure": "#584b8b",
+        "couleurTrait": "#584b8b",
+        "couleurPlan": "#584b8b8c"
+      }
+    },
+    "hdri": {
+      "nom": "sunset",
+      "intensite": 0.98,
+      "rotation": 269,
+      "fond": "ciel",
+      "flou": 0.51
+    },
+    "couleurFond": "#f4f2ec",
+    "lumieres": [
+      {
+        "id": "soleil",
+        "nom": "Soleil",
+        "type": "soleil",
+        "couleur": "#ffffff",
+        "intensite": 1.9,
+        "position": [
+          0.693,
+          2.886,
+          0.636
+        ],
+        "ombre": true
+      },
+      {
+        "id": "ponctuelle-mxf1umsj",
+        "nom": "Ponctuelle 1",
+        "type": "ponctuelle",
+        "couleur": "#e1decb",
+        "intensite": 40.5,
+        "position": [
+          0.21,
+          3.271,
+          -0.301
+        ],
+        "ombre": false
+      }
+    ]
+  },
+  "variantes": [
+    {
+      "id": "amb-coucher",
+      "nom": "Ambiance lumineuse",
+      "rendu": {
+        "toneMapping": "ACESFilmic",
+        "exposition": 0.56,
+        "saturation": 1.51,
+        "contraste": 0.75,
+        "luminosite": 1.21,
+        "nettete": 0.45,
+        "grain": 0,
+        "vigne": {
+          "opacite": 1
+        },
+        "points": {
+          "fond": "#ffffff",
+          "texte": "#000000",
+          "bordure": null,
+          "police": "Geist",
+          "taille": 13
+        },
+        "mesures": {
+          "epaisseur": 0.007,
+          "ecartementX": 0,
+          "ecartementY": -0.025,
+          "ecartementZ": 0,
+          "opaciteVigne": 0.04,
+          "couleur": "#0d0d0d",
+          "etiquetteFond": "#a45656",
+          "etiquetteTexte": "#ffffff",
+          "etiquetteBordure": "#a45656",
+          "etiquettePolice": "Geist",
+          "longueurX": 0,
+          "longueurY": 0,
+          "longueurZ": -0.36,
+          "largeurX": 0.04,
+          "largeurY": 0,
+          "largeurZ": 0,
+          "hauteurX": 0.02,
+          "hauteurY": 0,
+          "hauteurZ": 0.06,
+          "longueurEtiquetteX": 0,
+          "longueurEtiquetteY": 0.13,
+          "longueurEtiquetteZ": 0,
+          "largeurEtiquetteX": 0.06,
+          "largeurEtiquetteY": 0.095,
+          "largeurEtiquetteZ": 0,
+          "hauteurEtiquetteX": 0.26,
+          "hauteurEtiquetteY": 0,
+          "hauteurEtiquetteZ": 0,
+          "etiquetteTaille": 12.5
+        },
+        "mesuresDeploye": {
+          "ecartementX": 0,
+          "ecartementY": 0,
+          "longueurX": 0,
+          "longueurZ": 0.37,
+          "longueurEtiquetteX": 0,
+          "largeurX": 0.075
+        },
+        "sol": {
+          "echelle": 1.5,
+          "relief": 2.5
+        },
+        "tissu": {
+          "echelle": 36,
+          "relief": 0.35
+        },
+        "niveaux": {
+          "rognage": {
+            "coteCouleur": "#325912",
+            "libelleTexte": "#325912",
+            "libelleFond": "#ffffff",
+            "libelleBordure": "#325912",
+            "coteEtiquetteFond": "#325912",
+            "coteEtiquetteBordure": "#325912",
+            "coteEtiquetteTexte": "#ffffff",
+            "libelleX": 0,
+            "ligneX": -0.135,
+            "epaisseurTrait": 0.018,
+            "coteX": 0.06,
+            "coteEpaisseur": 0.008
+          },
+          "palissage": {
+            "libelleFond": "#ffffff",
+            "libelleTexte": "#584b8b",
+            "libelleBordure": "#ffffff00",
+            "coteCouleur": "#584b8b",
+            "coteEtiquetteFond": "#584b8b",
+            "coteEtiquetteTexte": "#ffffff",
+            "coteEtiquetteBordure": "#584b8b",
+            "couleurTrait": "#584b8b",
+            "couleurPlan": "#584b8b8c"
+          }
+        },
+        "hdri": {
+          "nom": "sunset",
+          "intensite": 0.98,
+          "rotation": 269,
+          "fond": "ciel",
+          "flou": 0.51
+        },
+        "couleurFond": "#f4f2ec",
+        "lumieres": [
+          {
+            "id": "soleil",
+            "nom": "Soleil",
+            "type": "soleil",
+            "couleur": "#ffffff",
+            "intensite": 1.9,
+            "position": [
+              0.693,
+              2.886,
+              0.636
+            ],
+            "ombre": true
+          },
+          {
+            "id": "ponctuelle-mxf1umsj",
+            "nom": "Ponctuelle 1",
+            "type": "ponctuelle",
+            "couleur": "#e1decb",
+            "intensite": 40.5,
+            "position": [
+              0.21,
+              3.271,
+              -0.301
+            ],
+            "ombre": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "amb-mxgfdyin",
+      "nom": "Ambiance Colorée",
+      "rendu": {
+        "toneMapping": "Neutral",
+        "exposition": 0.65,
+        "saturation": 1.17,
+        "contraste": 1.12,
+        "luminosite": 0.88,
+        "nettete": 0.17,
+        "grain": 0.03,
+        "vigne": {
+          "opacite": 1
+        },
+        "points": {
+          "fond": "#ffffff",
+          "texte": "#000000",
+          "bordure": null,
+          "police": "Geist",
+          "taille": 13
+        },
+        "mesures": {
+          "epaisseur": 0.006,
+          "ecartementX": 0,
+          "ecartementY": -0.025,
+          "ecartementZ": 0,
+          "opaciteVigne": 0.04,
+          "couleur": "#ef4d4de3",
+          "etiquetteFond": "#ef4d4d",
+          "etiquetteTexte": "#ffffff",
+          "etiquetteBordure": "#ef4d4d",
+          "etiquettePolice": "Geist",
+          "longueurX": 0,
+          "longueurY": 0,
+          "longueurZ": -0.31,
+          "largeurX": 0.04,
+          "largeurY": 0,
+          "largeurZ": 0,
+          "hauteurX": 0.02,
+          "hauteurY": 0,
+          "hauteurZ": 0.06,
+          "longueurEtiquetteX": 0,
+          "longueurEtiquetteY": 0.13,
+          "longueurEtiquetteZ": 0,
+          "largeurEtiquetteX": -0.125,
+          "largeurEtiquetteY": 0.13,
+          "largeurEtiquetteZ": 0,
+          "hauteurEtiquetteX": 0.26,
+          "hauteurEtiquetteY": 0,
+          "hauteurEtiquetteZ": 0,
+          "etiquetteTaille": 12.5
+        },
+        "mesuresDeploye": {
+          "ecartementX": 0,
+          "ecartementY": 0,
+          "longueurX": 0,
+          "longueurZ": -1,
+          "longueurEtiquetteX": 0,
+          "largeurX": 0.075,
+          "etiquetteFond": "#a45656",
+          "etiquetteBordure": "#a45656"
+        },
+        "niveaux": {
+          "rognage": {
+            "coteCouleur": "#325912",
+            "libelleTexte": "#325912",
+            "libelleFond": "#ffffff",
+            "libelleBordure": "#325912",
+            "coteEtiquetteFond": "#325912",
+            "coteEtiquetteBordure": "#325912",
+            "coteEtiquetteTexte": "#ffffff",
+            "libelleX": 0,
+            "ligneX": -0.135,
+            "epaisseurTrait": 0.018,
+            "coteX": 0.06,
+            "coteEpaisseur": 0.008
+          },
+          "palissage": {
+            "libelleFond": "#ffffff",
+            "libelleTexte": "#584b8b",
+            "libelleBordure": "#ffffff00",
+            "coteCouleur": "#584b8b",
+            "coteEtiquetteFond": "#584b8b",
+            "coteEtiquetteTexte": "#ffffff",
+            "coteEtiquetteBordure": "#584b8b",
+            "couleurTrait": "#584b8b",
+            "couleurPlan": "#584b8b8c"
+          }
+        },
+        "hdri": {
+          "nom": "dawn",
+          "intensite": 0.98,
+          "rotation": 269,
+          "fond": "hdri",
+          "flou": 0.51
+        },
+        "lumieres": [
+          {
+            "id": "soleil",
+            "nom": "Soleil",
+            "type": "soleil",
+            "couleur": "#ffffff",
+            "intensite": 1.6,
+            "position": [
+              -3,
+              6,
+              4
+            ],
+            "ombre": true
+          },
+          {
+            "id": "ponctuelle-mxf1umsj",
+            "nom": "Ponctuelle 1",
+            "type": "ponctuelle",
+            "couleur": "#e9c4c4",
+            "intensite": 3,
+            "position": [
+              0.017,
+              0.935,
+              0.657
+            ],
+            "ombre": false
+          },
+          {
+            "id": "ponctuelle-mxgfb8nj",
+            "nom": "Ponctuelle 2",
+            "type": "ponctuelle",
+            "couleur": "#7fb2f5",
+            "intensite": 5,
+            "position": [
+              -0.03,
+              1.415,
+              -0.711
+            ],
+            "ombre": false
+          }
+        ]
+      }
+    }
+  ],
+  "varianteActive": "amb-coucher",
+  "vueMesures": {
+    "vue": {
+      "position": [
+        -1.816,
+        3.019,
+        4.153
+      ],
+      "cible": [
+        -0.096,
+        0.967,
+        0.308
+      ]
+    },
+    "bloquee": true,
+    "deploye": {
+      "vue": {
+        "position": [
+          -2.703,
+          5.022,
+          5.779
+        ],
+        "cible": [
+          -0.01,
+          1.531,
+          0.046
+        ]
+      }
+    },
+    "duree": 1.3
+  },
+  "apercu": "apercu.jpg",
+  "tissu": {
+    "normale": "toile_tissu.png",
+    "role": "toile"
+  },
+  "module": "configurateur.js",
+  "version": "3.1.0",
+  "gamme": {
+    "versions": [
+      {
+        "id": "telescopique",
+        "nom": "Télescopique",
+        "largeurs": [
+          95,
+          140
+        ],
+        "hauteur": 154,
+        "detail": "Se range dans son boîtier"
+      }
+    ],
+    "largeurs": [
+      {
+        "id": 95,
+        "m": 0.95,
+        "nom": "Étroite",
+        "texte": "0,95 m"
+      },
+      {
+        "id": 140,
+        "m": 1.4,
+        "nom": "Large",
+        "texte": "1,40 m"
+      }
+    ],
+    "longueurs": [
+      {
+        "id": 4,
+        "m": 4,
+        "texte": "4 m"
+      },
+      {
+        "id": 5,
+        "m": 5,
+        "texte": "5 m"
+      },
+      {
+        "id": 6,
+        "m": 6,
+        "texte": "6 m"
+      }
+    ],
+    "hauteur": {
+      "base": 154,
+      "min": 154,
+      "max": 220,
+      "pas": 1,
+      "boitier": 113,
+      "cote": 105,
+      "palissage": 115,
+      "rognage": 130
+    },
+    "toiles": "toile_{largeur}_{longueur}.glb",
+    "toileIncluse": "95_6",
+    "ips": 30,
+    "pasTravee": 0.4915,
+    "defaut": {
+      "version": "telescopique",
+      "largeur": 95,
+      "longueur": 6,
+      "hauteur": 154
+    },
+    "vigne": {
+      "rameauxHauts": 104,
+      "rameauxCotes": 208,
+      "feuille": 0.105,
+      "ecartNoeuds": 0.05
+    }
+  },
+  "export": {
+    "modele": "gamme.glb",
+    "theme": "theme.css",
+    "logo": "logo.png",
+    "reglagesAutorises": false,
+    "apercu": "apercu.jpg",
+    "tissu": "toile_tissu.png"
+  }
+}

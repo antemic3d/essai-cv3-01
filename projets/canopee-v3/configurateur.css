@@ -1,0 +1,60 @@
+/* Panneau de configuration Canopée V3 : reprend les variables du moteur et du thème. */
+.cfg { position: absolute; left: var(--marge); top: calc(var(--marge) + 52px); width: 292px; border-radius: var(--rayon); z-index: 5; }
+.cfg-tete { width: 100%; display: flex; align-items: center; gap: 10px; border: 0; background: none; padding: 14px 16px 12px; text-align: left; border-radius: var(--rayon); }
+.cfg-titre { font-size: 17px; font-weight: 600; letter-spacing: -.02em; flex: 1; }
+.cfg-court { display: none; }
+.cfg-tete svg { width: 18px; height: 18px; flex: none; transform: rotate(180deg); transition: transform .25s; }
+.cfg.plie .cfg-tete svg { transform: none; }
+.cfg-corps { padding: 0 16px 16px; display: grid; gap: 14px; }
+.cfg.plie .cfg-corps { display: none; }
+.cfg.plie .cfg-titre { display: none; }
+.cfg.plie .cfg-court { display: block; flex: 1; font-size: 14px; font-weight: 500; }
+.cfg-champ { border: 0; margin: 0; padding: 0; min-width: 0; }
+.cfg-champ legend, .cfg-champ label { padding: 0; margin: 0 0 6px; font-size: 13px; font-weight: 500; color: var(--encre-2); display: flex; justify-content: space-between; width: 100%; }
+.cfg-champ output { color: var(--encre); font-weight: 600; font-variant-numeric: tabular-nums; }
+.cfg-choix { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
+.cfg-choix button { border: 0; border-radius: 10px; padding: 9px 6px; min-height: 42px; background: rgba(255, 255, 255, .75); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); display: grid; justify-items: center; align-content: center; line-height: 1.25; transition: background .2s, color .2s; }
+.cfg-choix b { font-size: 14px; font-weight: 600; }
+.cfg-choix small { font-size: 12.5px; opacity: .75; }
+.cfg-choix button:hover:not(:disabled) { background: #fff; box-shadow: inset 0 0 0 1px var(--accent); }
+.cfg-choix button[aria-pressed="true"], .cfg-choix button[aria-pressed="true"]:hover { background: var(--accent); color: var(--accent-texte); box-shadow: none; }
+.cfg-choix button:disabled { opacity: .4; cursor: not-allowed; }
+.cfg-provisoire { margin: -4px 0 0; padding: 8px 10px; border-radius: 10px; background: #fff3d6; color: #5c4300; font-size: 12.5px; line-height: 1.35; }
+.cfg-provisoire[hidden], .cfg-bulle[hidden], .cfg-resume [hidden] { display: none; }
+.cfg input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 26px; margin: 0; background: none; cursor: pointer; display: block; }
+.cfg input[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--part, 0%), rgba(0, 0, 0, .16) var(--part, 0%)); }
+.cfg input[type="range"]::-moz-range-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--accent) var(--part, 0%), rgba(0, 0, 0, .16) var(--part, 0%)); }
+.cfg input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.cfg input[type="range"]::-moz-range-thumb { width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 2px solid var(--accent); box-shadow: 0 2px 6px rgba(0, 0, 0, .25); }
+.cfg-bornes { display: flex; justify-content: space-between; font-size: 12px; color: var(--encre-2); font-variant-numeric: tabular-nums; }
+.cfg-resume { margin: 0; padding: 10px 0 0; border-top: 1px solid rgba(0, 0, 0, .1); display: grid; gap: 5px; font-size: 13.5px; }
+.cfg-resume div { display: flex; justify-content: space-between; }
+.cfg-resume dt { color: var(--encre-2); }
+.cfg-resume dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cfg-lien { border: 0; border-radius: 10px; min-height: 42px; background: var(--accent); color: var(--accent-texte); font-size: 14px; font-weight: 600; }
+.cfg-lien:hover { filter: brightness(1.12); }
+.cfg-bulle { position: absolute; left: 12px; right: 12px; bottom: 12px; margin: 0; padding: 12px; border-radius: 10px; background: #1d1d1b; color: #fff; font-size: 13.5px; text-align: center; }
+.cfg.charge .cfg-tete::after { content: ""; position: absolute; left: 16px; right: 16px; top: 44px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--accent), transparent); background-size: 50% 100%; background-repeat: no-repeat; animation: cfg-charge 1s linear infinite; }
+@keyframes cfg-charge { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+.liste-points li[hidden], .outil[hidden] { display: none; }
+body.integre .cfg { top: var(--marge); }
+
+/* écrans bas : panneau plus serré, défilement en dernier recours */
+@media (max-height: 760px) { .cfg-corps { gap: 10px; max-height: calc(100vh - 210px); overflow: auto; } .cfg-tete { padding-block: 10px 8px; } }
+@media (max-width: 760px) {
+  .cfg { top: calc(var(--marge) + 92px); right: var(--marge); width: auto; }
+  body.integre .cfg { top: calc(var(--marge) + 92px); }
+  .cfg-corps { max-height: calc(100vh - 330px); overflow: auto; }
+  .cfg-lien, .cfg-choix button { min-height: 44px; }
+  .scene:has(.cfg:not(.plie)) .outils, .scene:has(.cfg:not(.plie)) .fiche { display: none; }
+}
+
+/* miniature pour application : le produit seul */
+body.miniature, body.miniature .scene { background: transparent !important; }
+body.miniature :is(.marque, .etat-dispositif, .outils, .parcours, .fiche, .aide-geste, .calque) { display: none !important; }
+body.miniature .chargement { background: transparent; }
+body.miniature .chargement :is(img, p, .chargement-fond) { display: none; }
+body.miniature canvas { cursor: pointer; }
+
+/* éditeur ouvert (#reglages) : le panneau se range à sa droite */
+@media (min-width: 761px) { body.avec-editeur .cfg { left: calc(var(--marge) + 316px); } }
