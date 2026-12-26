@@ -789,7 +789,7 @@
     "role": "toile"
   },
   "module": "configurateur.js",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "gamme": {
     "versions": [
       {
