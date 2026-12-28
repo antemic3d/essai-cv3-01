@@ -789,7 +789,7 @@
     "role": "toile"
   },
   "module": "configurateur.js",
-  "version": "3.1.2",
+  "version": "3.2.0",
   "gamme": {
     "versions": [
       {
@@ -859,6 +859,7 @@
       "rameauxCotes": 208,
       "feuille": 0.105,
       "ecartNoeuds": 0.05
-    }
+    },
+    "epaisseurToile": 0.006
   }
 }

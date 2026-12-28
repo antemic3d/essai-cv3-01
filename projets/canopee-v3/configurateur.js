@@ -109,13 +109,74 @@ export async function demarrer(api) {
     }
   });
 
+  // ---- épaisseur : la toile livrée est une surface ; on lui ajoute une sous-face et un chant -------
+  /** g : géométrie avec formes clés ; echelle : du repère du fichier vers les mètres ; cles : images des formes. */
+  function epaissir(g, echelle, cles) {
+    const ep = (G.epaisseurToile ?? 0) / echelle;
+    if (!(ep > 0) || !g.index || !g.attributes.normal) return g;
+    const n = g.attributes.position.count, idx = g.index.array, lire = (a) => {
+      const f = new Float32Array(a.count * 3);
+      for (let i = 0; i < a.count; i++) { f[i * 3] = a.getX(i); f[i * 3 + 1] = a.getY(i); f[i * 3 + 2] = a.getZ(i); }
+      return f;
+    };
+    // contour : arêtes qui n'appartiennent qu'à un triangle, dans le sens des triangles
+    const aretes = new Map();
+    for (let i = 0; i < idx.length; i += 3) for (let k = 0; k < 3; k++) {
+      const a = idx[i + k], b = idx[i + (k + 1) % 3];
+      if (!aretes.delete(b * n + a)) aretes.set(a * n + b, [a, b]);
+    }
+    const bord = [], rang = new Map(), avant = new Map(), apres = new Map();
+    for (const [a, b] of aretes.values()) { apres.set(a, b); avant.set(b, a); for (const x of [a, b]) if (!rang.has(x)) { rang.set(x, bord.length); bord.push(x); } }
+    const nb = bord.length, total = 2 * n + 2 * nb;
+    // une pose = positions + normales des quatre nappes : dessus, dessous, chant haut, chant bas
+    function pose(p, m, e) {
+      const P = new Float32Array(total * 3), N = new Float32Array(total * 3);
+      for (let i = 0; i < n; i++) {
+        const o = i * 3, l = Math.hypot(m[o], m[o + 1], m[o + 2]) || 1;
+        for (let c = 0; c < 3; c++) { const x = m[o + c] / l; P[o + c] = p[o + c]; N[o + c] = x; P[(n + i) * 3 + c] = p[o + c] - e * x; N[(n + i) * 3 + c] = -x; }
+      }
+      for (let k = 0; k < nb; k++) {
+        const v = bord[k], a = (avant.get(v) ?? v) * 3, b = (apres.get(v) ?? v) * 3, o = v * 3;
+        const tx = p[b] - p[a], ty = p[b + 1] - p[a + 1], tz = p[b + 2] - p[a + 2];
+        let x = ty * N[o + 2] - tz * N[o + 1], y = tz * N[o] - tx * N[o + 2], z = tx * N[o + 1] - ty * N[o];
+        const l = Math.hypot(x, y, z) || 1; x /= l; y /= l; z /= l;
+        for (const [q, s] of [[2 * n + k, v], [2 * n + nb + k, n + v]]) { for (let c = 0; c < 3; c++) P[q * 3 + c] = P[s * 3 + c]; N[q * 3] = x; N[q * 3 + 1] = y; N[q * 3 + 2] = z; }
+      }
+      return [P, N];
+    }
+    // repliée et tassée dans le boîtier, la toile est comprimée : l'épaisseur est réduite de moitié
+    const finesse = (f) => { const t = Math.min(1, Math.max(0, (f - 110) / 60)); return ep * (1 - 0.5 * t * t * (3 - 2 * t)); };
+    const p0 = lire(g.attributes.position), m0 = lire(g.attributes.normal), base = pose(p0, m0, finesse(cles[0]));
+    const r = new THREE.BufferGeometry(), at = (a) => new THREE.BufferAttribute(a, 3);
+    r.setAttribute('position', at(base[0])); r.setAttribute('normal', at(base[1]));
+    const u0 = g.attributes.uv, uv = new Float32Array(total * 2), du = (G.epaisseurToile ?? 0) * 0.33;
+    const poserUv = (q, v, d) => { uv[q * 2] = u0.getX(v) + d; uv[q * 2 + 1] = u0.getY(v) + d; };
+    if (u0) { for (let i = 0; i < n; i++) { poserUv(i, i, 0); poserUv(n + i, i, 0); } bord.forEach((v, k) => { poserUv(2 * n + k, v, 0); poserUv(2 * n + nb + k, v, du); }); }
+    r.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    const tri = [...idx];
+    for (let i = 0; i < idx.length; i += 3) tri.push(n + idx[i], n + idx[i + 2], n + idx[i + 1]);
+    for (const [a, b] of aretes.values()) { const i = 2 * n + rang.get(a), j = 2 * n + rang.get(b); tri.push(i, i + nb, j, j, i + nb, j + nb); }
+    r.setIndex(tri);
+    r.morphTargetsRelative = true;
+    r.morphAttributes.position = []; r.morphAttributes.normal = [];
+    (g.morphAttributes.position ?? []).forEach((dp, k) => {
+      const p = lire(dp), m = g.morphAttributes.normal ? lire(g.morphAttributes.normal[k]) : new Float32Array(n * 3);
+      for (let i = 0; i < p.length; i++) { p[i] += p0[i]; m[i] += m0[i]; }
+      const [P, N] = pose(p, m, finesse(cles[k + 1]));
+      for (let i = 0; i < P.length; i++) { P[i] -= base[0][i]; N[i] -= base[1][i]; }
+      r.morphAttributes.position.push(at(P)); r.morphAttributes.normal.push(at(N));
+    });
+    return r;
+  }
+  const preparer = (m, cles) => ({ geometrie: epaissir(m.geometry, m.scale.x, cles), position: m.position.clone(), rotation: m.quaternion.clone(), echelle: m.scale.clone(), cles });
+
   // ---- toile : un fichier par dimension, chargé à la demande -------------------
   const chargeur = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const cache = new Map();
   const lireCles = (o) => { let c = null; o.traverse((x) => { if (x.userData?.cles) c ??= String(x.userData.cles).split(' ').map(Number); }); return c; };
   {
     const m = meshDe(toiles[0]);
-    cache.set(G.toileIncluse, Promise.resolve({ geometrie: m.geometry, position: m.position.clone(), rotation: m.quaternion.clone(), echelle: m.scale.clone(), cles: lireCles(toiles[0]) }));
+    cache.set(G.toileIncluse, Promise.resolve(preparer(m, lireCles(toiles[0]))));
   }
   function chargerToile(cle) {
     if (!cache.has(cle)) {
@@ -123,7 +184,7 @@ export async function demarrer(api) {
       const url = relatif(G.toiles.replace('{largeur}', l).replace('{longueur}', L)) + (config.version ? `?v=${config.version}` : '');
       const p = fetch(url).then((r) => { if (!r.ok) throw new Error(`${r.status}`); return r.arrayBuffer(); })
         .then((b) => chargeur.parseAsync(b, ''))
-        .then((g) => { const m = meshDe(g.scene); return { geometrie: m.geometry, position: m.position.clone(), rotation: m.quaternion.clone(), echelle: m.scale.clone(), cles: lireCles(g.scene) }; });
+        .then((g) => { const m = meshDe(g.scene); return preparer(m, lireCles(g.scene)); });
       p.catch(() => cache.delete(cle));   // réseau coupé : on pourra réessayer
       cache.set(cle, p);
     }
